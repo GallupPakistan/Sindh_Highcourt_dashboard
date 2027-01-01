@@ -13,7 +13,7 @@ import streamlit as st
 from datetime import datetime
 from pathlib import Path
 
-APP_BUILD = "2026-07-22-axis-fix-v2"
+APP_BUILD = "2027-01-01-parquet"
 
 st.set_page_config(
     page_title="Sindh High Court — Cause List Analytics",
@@ -53,16 +53,9 @@ DONUT_PALETTE = [
 FONT = dict(family="Inter", color=COLORS["text_dark"], size=11)
 GRID_STYLE = dict(gridcolor="#EAF7F0", linecolor="#D5EDDF")
 
-CAUSE_LIST_FOLDER = Path(__file__).parent.parent / "cause_lists"
-
-# New multi-bench master data (Karachi, Hyderabad, Sukkur, Larkana, Mirpurkhas
-# combined into one file with a City column).
-_candidates = [
-    Path(r"C:\Users\Hafiz Ahmed\Desktop\Sindh\Sindh\sindh_causelist_master"),  # local
-    Path(__file__).parent.parent / "sindh_causelist_master",                    # GitHub/deployed
-]
-MASTER_DATA_FOLDER = next((p for p in _candidates if p.exists()), _candidates[-1])
-MASTER_DATA_FILE = MASTER_DATA_FOLDER / "Sindh_Cause_List_Master_Combined.xlsx"
+# Mahine-war Parquet files: data/sindh/cases/2026-12.parquet, ...
+CASES_FOLDER = Path(__file__).resolve().parent.parent / "data" / "sindh" / "cases"
+DEFAULT_MONTHS = 6      # shuru mein sirf itne (naye tareen) mahine load hote hain
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -406,14 +399,6 @@ def inject_css() -> None:
 import re as _re
 
 # ── Cleaning constants ───────────────────────────────────────────
-_ADVOCATE_OVERFLOW = _re.compile(
-    r"(?:(?<=\s)|^)"
-    r"(?:Cr\.\w[\w\.]*\s*(?:Appln|Appeal|Rev|Bail|Acq|Tran|Acctt[^,]*)?\s+|"
-    r"Const\.\s*P\.\s+|Spl\.\w+\s+)"
-    r"[\w\-\.]+/\d{4}",
-    _re.IGNORECASE,
-)
-
 _CAT_MAP: dict[str, str] = {
     "AGAINST THE ORDER":              "AGAINST ORDER",
     "AGAINST THE JUDGEMENT":          "AGAINST JUDGEMENT",
@@ -427,49 +412,6 @@ _CAT_MAP: dict[str, str] = {
 _CRIMINAL_CASE_PREFIX = _re.compile(r"^(Cr\.|Spl\.Cr\.|Criminal)", _re.IGNORECASE)
 
 
-_VALID_SECTIONS = {
-    "FOR ANNOUNCEMENT OF JUDGMENT/ORDER",
-    "FOR APPLICATION IN DISPOSED OF CASES",
-    "FOR BAIL AFTER ARREST APPLICATIONS AND APPLICATIONS UNDER SECTION 426 CR.P.C",
-    "FOR BAIL BEFORE ARREST APPLICATIONS",
-    "FOR DIRECTIONS",
-    "FOR FRESH CASES",
-    "FOR HEARING OF CASES",
-    "FOR HEARING OF CASES(PRIORITY)",
-    "FOR ORDERS AS TO NON-PROSECUTION",
-}
-
-def _clean_section(df: pd.DataFrame) -> pd.DataFrame:
-    df["Section"] = df["Section"].apply(
-        lambda s: s if s.upper() in _VALID_SECTIONS else ""
-    )
-
-    print("=== SECTION DEBUG ===")
-    print(df["Section"].value_counts(dropna=False).head(20))
-    candidates = df["Section"].replace("", pd.NA).dropna().str.upper().str.strip()
-    near_misses = set(df["Section"].str.upper().str.strip().unique()) - _VALID_SECTIONS - {""}
-    print("NOT IN WHITELIST:", near_misses)
-
-    df["Section"] = df["Section"].replace("", pd.NA)
-    df["Section"] = (
-        df.groupby("Bench", sort=False)["Section"]
-        .transform(lambda s: s.ffill().bfill())
-    )
-    df["Section"] = df["Section"].fillna("UNKNOWN").astype(str)
-    return df
-
-
-def _clean_advocate(val: str) -> str:
-    val = val.strip()
-    if not val:
-        return val
-    m = _ADVOCATE_OVERFLOW.search(val)
-    if not m:
-        return val
-    cleaned = val[: m.start()].strip(" ,;-")
-    return cleaned if cleaned else ""
-
-
 def _clean_case_category(row: pd.Series) -> str:
     cat = _CAT_MAP.get(row["Case_Category"], row["Case_Category"]).strip()
     if cat:
@@ -479,75 +421,41 @@ def _clean_case_category(row: pd.Series) -> str:
     return "UNCATEGORIZED"
 
 
-def folder_signature(folder: Path) -> tuple:
-    files = sorted(folder.glob("Sindh_Cause_List_*.xlsx"))
-    return tuple((f.name, f.stat().st_size, f.stat().st_mtime) for f in files)
+def available_months() -> list:
+    return sorted((p.stem for p in CASES_FOLDER.glob("*.parquet")), reverse=True)
 
 
-def master_file_signature(file_path: Path) -> tuple:
-    """Fingerprint of the single master combined file (name, size, mtime)
-    so that st.cache_data invalidates automatically whenever it changes."""
-    if not file_path.exists():
-        return ()
-    stat = file_path.stat()
-    return ((file_path.name, stat.st_size, stat.st_mtime),)
+def months_signature(months: tuple) -> tuple:
+    """File badalte hi cache khud refresh ho jata hai."""
+    return tuple((CASES_FOLDER / f"{m}.parquet").stat().st_mtime for m in months)
 
 
-def _parse_date(row: pd.Series):
-    for fmt in ("%d %B %Y", "%d %b %Y"):
-        try:
-            return datetime.strptime(f"{row['Day']} {row['Month']} {row['Year']}", fmt)
-        except (ValueError, TypeError):
-            continue
-    return None
+def _short_judges(names: pd.Series) -> pd.Series:
+    return names.str.replace(r"\b(?:MR\.|MRS\.) JUSTICE |\bJUSTICE (?=MS\.)", "", regex=True).str.strip()
 
 
-@st.cache_data(ttl=300)
-def load_data(folder: Path, _signature: tuple) -> pd.DataFrame:
-    # Prefer the new multi-bench master file (has a City column covering
-    # Karachi, Hyderabad, Sukkur, Larkana, Mirpurkhas). Fall back to any
-    # other "Sindh_Cause_List_*.xlsx" files sitting in the same folder.
-    if MASTER_DATA_FILE.exists():
-        files = [MASTER_DATA_FILE]
-    else:
-        files = sorted(MASTER_DATA_FOLDER.glob("Sindh_Cause_List_*.xlsx"))
-    if not files:
+def by_judge(df: pd.DataFrame) -> pd.DataFrame:
+    """Har judge ke liye alag row (do judges ka bench = dono ke khate mein ek ek case)."""
+    out = df.assign(Judge_Short=df["Judge_Short"].str.split(" & "))
+    return out.explode("Judge_Short", ignore_index=True)
+
+
+def has_judge(df: pd.DataFrame, names: list) -> pd.Series:
+    wanted = set(names)
+    return df["Judge_Short"].map(lambda b: not wanted.isdisjoint(b.split(" & "))).astype(bool)
+
+
+@st.cache_data(ttl=3600, max_entries=3)
+def load_data(months: tuple, signature: tuple) -> pd.DataFrame:
+    if not months:
         return pd.DataFrame()
-
-    frames = []
-    for f in files:
-        try:
-            frames.append(pd.read_excel(f, dtype=str))
-        except Exception:
-            continue
-    if not frames:
-        return pd.DataFrame()
-
-    df = pd.concat(frames, ignore_index=True)
-    df.fillna("", inplace=True)
-    if "City" not in df.columns:
-        df["City"] = "Karachi"
-    df["City"] = df["City"].astype(str).str.strip()
-    garbage_mask = df["Section"].str.contains(r"(?i)^for\s+", regex=True)
-    print(df.loc[garbage_mask, "Section"].value_counts().head(20))
-    print("---RAW UNIQUE SECTIONS---")
-    print(df["Section"].unique()[:40])
-    df.drop_duplicates(inplace=True)
-
-    # ── Data cleaning ────────────────────────────────────────────
-    df = _clean_section(df)
-    df["Respondent_Advocate"] = df["Respondent_Advocate"].apply(_clean_advocate)
+    df = pd.concat([pd.read_parquet(CASES_FOLDER / f"{m}.parquet") for m in months], ignore_index=True)
     df["Case_Category"] = df.apply(_clean_case_category, axis=1)
-    # ── End cleaning ─────────────────────────────────────────────
-
-    df["Date"] = df.apply(_parse_date, axis=1)
-    df["Date"] = pd.to_datetime(df["Date"], errors="coerce")
-    df["Date_Str"] = df["Date"].apply(lambda d: d.strftime("%d %B %Y") if pd.notnull(d) else "")
-    df["Judge_Short"] = (
-        df["Bench"].str.replace("MR. JUSTICE ", "", regex=False)
-        .str.replace("MRS. JUSTICE ", "", regex=False)
-        .str.strip()
-    )
+    df["Date_Str"] = df["Date"].dt.strftime("%d %B %Y")
+    df["Day"] = df["Date"].dt.day
+    df["Month"] = df["Date"].dt.strftime("%B")
+    df["Year"] = df["Date"].dt.year
+    df["Judge_Short"] = _short_judges(df["Judges"])
     df["Section_Clean"] = df["Section"].str.replace("FOR ", "", regex=False).str.title().str.strip()
     return df
 
@@ -581,6 +489,12 @@ def axis_y(**overrides) -> dict:
 
 def truncate(text: str, length: int) -> str:
     return text if len(text) <= length else text[:length] + "…"
+
+
+def unique_labels(names, length: int) -> list:
+    """Chhote label; agar do naam kat kar ek jaise ho jayein to un ka poora naam rehta hai."""
+    short = [truncate(n, length) for n in names]
+    return [full if short.count(cut) > 1 else cut for full, cut in zip(names, short)]
 
 
 def collapse_top_n(counts: pd.DataFrame, label_col: str, value_col: str, top_n: int, other_label: str = "Others") -> pd.DataFrame:
@@ -750,9 +664,16 @@ def render_sidebar() -> pd.DataFrame:
             load_data.clear()
             st.rerun()
 
-        df_all = load_data(MASTER_DATA_FOLDER, master_file_signature(MASTER_DATA_FILE))
+        months = available_months()
+        sel_months = st.multiselect(
+            "DATA PERIOD", months, default=months[:DEFAULT_MONTHS],
+            format_func=lambda m: datetime.strptime(m, "%Y-%m").strftime("%B %Y"),
+            placeholder="Mahina chunein",
+        )
+        chosen = tuple(sorted(sel_months))
+        df_all = load_data(chosen, months_signature(chosen))
         if df_all.empty:
-            st.error("No data found. Check the master file path/name.")
+            st.error("No data found. Select a month, or check the data/sindh/cases folder.")
             st.stop()
 
         st.markdown('<div class="sb-section">Filters</div>', unsafe_allow_html=True)
@@ -771,7 +692,7 @@ def render_sidebar() -> pd.DataFrame:
         avail_dates = date_map["Date_Str"].tolist()
         sel_dates = st.multiselect("HEARING DATE", avail_dates, default=[], placeholder="All Dates")
 
-        all_judges = sorted(df_city["Judge_Short"].unique())
+        all_judges = sorted(by_judge(df_city)["Judge_Short"].unique())
         sel_judges = st.multiselect("JUDGE / BENCH", all_judges, default=[], placeholder="All Judges")
 
         all_sections = sorted(df_city["Section_Clean"].unique())
@@ -788,7 +709,7 @@ def render_sidebar() -> pd.DataFrame:
                 📍 <b>{sel_city}</b><br>
                 📁 <b>{len(avail_dates)}</b> day(s) loaded<br>
                 ⚖️ <b>{df_city['Case_No'].nunique():,}</b> unique cases<br>
-                👨‍⚖️ <b>{df_city['Judge_Short'].nunique()}</b> judges<br>
+                👨‍⚖️ <b>{len(all_judges)}</b> judges<br>
                 📅 Latest: <b>{avail_dates[0] if avail_dates else '—'}</b>
             </div>
             """,
@@ -799,17 +720,14 @@ def render_sidebar() -> pd.DataFrame:
     if sel_dates:
         filtered = filtered[filtered["Date_Str"].isin(sel_dates)]
     if sel_judges:
-        filtered = filtered[filtered["Judge_Short"].isin(sel_judges)]
+        filtered = filtered[has_judge(filtered, sel_judges)]
     if sel_sections:
         filtered = filtered[filtered["Section_Clean"].isin(sel_sections)]
     if sel_cats:
         cat_f = filtered["Case_Category"].replace("", "Uncategorized")
         filtered = filtered[cat_f.isin(sel_cats)]
 
-    if MASTER_DATA_FILE.exists():
-        st.session_state["_file_updated"] = datetime.fromtimestamp(MASTER_DATA_FILE.stat().st_mtime).strftime("%d %B %Y")
-    else:
-        st.session_state["_file_updated"] = "—"
+    st.session_state["_file_updated"] = df_all["Date"].max().strftime("%d %B %Y")
 
     st.session_state["_avail_dates"] = avail_dates
     st.session_state["_sel_city"] = sel_city
@@ -841,7 +759,7 @@ def render_banner(df: pd.DataFrame) -> None:
                 </div>
             </div>
             <div class="banner-right">
-                <div class="banner-meta-label">Last Updated</div>
+                <div class="banner-meta-label">Latest Hearing Date</div>
                 <div class="banner-meta-value">{last_updated}</div>
                 <div class="banner-meta-label" style="margin-top:0.5rem;">Filtered Records</div>
                 <div class="banner-records">{len(df):,}</div>
@@ -854,7 +772,7 @@ def render_banner(df: pd.DataFrame) -> None:
 
 def render_kpis(df: pd.DataFrame) -> None:
     total_cases = len(df)
-    total_judges = df["Judge_Short"].nunique()
+    total_judges = by_judge(df)["Judge_Short"].nunique()
     total_sections = df["Section_Clean"].nunique()
     avg_daily = int(df.groupby("Date_Str").size().mean()) if df["Date_Str"].nunique() > 0 else 0
     total_cats = df["Case_Category"].nunique()
@@ -954,7 +872,7 @@ def tab_overview(df: pd.DataFrame) -> None:
     col3, col4 = st.columns(2, gap="medium")
     with col3:
         st.markdown('<div class="sec-title">👨‍⚖️ Top 10 Judges by Caseload</div>', unsafe_allow_html=True)
-        jc = value_counts_df(df["Judge_Short"], "Judge").head(10)
+        jc = value_counts_df(by_judge(df)["Judge_Short"], "Judge").head(10)
         fig_jc = horizontal_bar_ranked(jc, "Judge", "Cases", height=380, label_len=28, single_color=COLORS["dark_green"], right_margin=80)
         st.plotly_chart(fig_jc, use_container_width=True, key="chart_932_fig_jc")
 
@@ -1068,7 +986,7 @@ def tab_daily_cause_list(df: pd.DataFrame) -> None:
         date_opts = df.dropna(subset=["Date"]).drop_duplicates("Date_Str").sort_values("Date", ascending=False)["Date_Str"].tolist()
         sel_d = st.selectbox("📅 Date", ["All Dates"] + date_opts, key="dcl_date")
     with col2:
-        sel_j = st.selectbox("👨‍⚖️ Judge", ["All Judges"] + sorted(df["Judge_Short"].unique()), key="dcl_judge")
+        sel_j = st.selectbox("👨‍⚖️ Judge", ["All Judges"] + sorted(by_judge(df)["Judge_Short"].unique()), key="dcl_judge")
     with col3:
         sel_s = st.selectbox("📁 Section", ["All Sections"] + sorted(df["Section_Clean"].unique()), key="dcl_sec")
     with col4:
@@ -1078,7 +996,7 @@ def tab_daily_cause_list(df: pd.DataFrame) -> None:
     if sel_d != "All Dates":
         filt = filt[filt["Date_Str"] == sel_d]
     if sel_j != "All Judges":
-        filt = filt[filt["Judge_Short"] == sel_j]
+        filt = filt[has_judge(filt, [sel_j])]
     if sel_s != "All Sections":
         filt = filt[filt["Section_Clean"] == sel_s]
     if sel_c != "All Categories":
@@ -1088,7 +1006,7 @@ def tab_daily_cause_list(df: pd.DataFrame) -> None:
         f"""
         <div class="info-box">
             📋 <b>{len(filt):,}</b> cases &nbsp;|&nbsp;
-            👨‍⚖️ <b>{filt['Judge_Short'].nunique()}</b> judges active &nbsp;|&nbsp;
+            👨‍⚖️ <b>{by_judge(filt)['Judge_Short'].nunique()}</b> judges active &nbsp;|&nbsp;
             📁 <b>{filt['Section_Clean'].nunique()}</b> sections &nbsp;|&nbsp;
             📅 <b>{filt['Date_Str'].nunique()}</b> date(s)
         </div>
@@ -1100,7 +1018,7 @@ def tab_daily_cause_list(df: pd.DataFrame) -> None:
     col_a, col_b = st.columns([1.3, 1], gap="medium")
     with col_a:
         st.markdown('<div class="sec-title">👨‍⚖️ Cases per Judge</div>', unsafe_allow_html=True)
-        jc_filt = value_counts_df(filt["Judge_Short"], "Judge")
+        jc_filt = value_counts_df(by_judge(filt)["Judge_Short"], "Judge")
         fig_jf = horizontal_bar_ranked(
             jc_filt, "Judge", "Cases", height=380, label_len=34,
             gradient_desc=True, right_margin=60
@@ -1174,7 +1092,7 @@ def tab_daily_cause_list(df: pd.DataFrame) -> None:
 
     with col_h:
         st.markdown('<div class="sec-title">👨‍⚖️ Active Judges (Filtered)</div>', unsafe_allow_html=True)
-        jud_f = value_counts_df(filt["Judge_Short"], "Judge").head(8)
+        jud_f = value_counts_df(by_judge(filt)["Judge_Short"], "Judge").head(8)
         colors_j = [COLORS["dark_green"], COLORS["gold"], COLORS["teal"], COLORS["green_acc"], COLORS["red"], COLORS["orange"], COLORS["purple"], COLORS["text_light"]]
         fig_jdon = donut_chart(jud_f, "Judge", "Cases", height=320, label_len=24, colors=colors_j, total_label="Cases", hole=0.6)
         st.plotly_chart(fig_jdon, use_container_width=True, key="chart_1152_fig_jdon")
@@ -1245,6 +1163,7 @@ def tab_judge_analysis(df: pd.DataFrame) -> None:
     st.markdown('<div class="content-area">', unsafe_allow_html=True)
     st.markdown('<div class="sec-title">Judge / Justice Analysis</div>', unsafe_allow_html=True)
 
+    df = by_judge(df)       # is tab mein har judge alag gina jata hai
     jrank = build_judge_ranking(df)
 
     col1, col2 = st.columns(2, gap="medium")
@@ -1468,8 +1387,8 @@ def tab_court_infrastructure(df: pd.DataFrame) -> None:
     heat_df = heat_df[heat_df["Case_Category"].isin(top_cats)]
     pivot = heat_df.groupby(["Section_Clean", "Case_Category"]).size().reset_index(name="Count")
     pivot_t = pivot.pivot(index="Section_Clean", columns="Case_Category", values="Count").fillna(0)
-    pivot_t.index = [truncate(s, 34) for s in pivot_t.index]
-    pivot_t.columns = [truncate(c, 20) for c in pivot_t.columns]
+    pivot_t.index = unique_labels(list(pivot_t.index), 34)
+    pivot_t.columns = unique_labels(list(pivot_t.columns), 20)
 
     heat_h = min(max(len(pivot_t.index) * 42, 420), 650)
     fig3 = px.imshow(pivot_t, color_continuous_scale=[[0, "#F0FAF4"], [0.5, COLORS["teal"]], [1, COLORS["dark_green"]]], aspect="auto", text_auto=True)
@@ -1486,8 +1405,9 @@ def tab_court_infrastructure(df: pd.DataFrame) -> None:
     st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
     st.markdown('<div class="sec-title">👨‍⚖️ Judge × Section Distribution</div>', unsafe_allow_html=True)
-    top_j = df["Judge_Short"].value_counts().head(15).index.tolist()
-    j_sec = df[df["Judge_Short"].isin(top_j)].groupby(["Judge_Short", "Section_Clean"]).size().reset_index(name="Cases")
+    df_j = by_judge(df)
+    top_j = df_j["Judge_Short"].value_counts().head(15).index.tolist()
+    j_sec = df_j[df_j["Judge_Short"].isin(top_j)].groupby(["Judge_Short", "Section_Clean"]).size().reset_index(name="Cases")
     top_sections_j = j_sec.groupby("Section_Clean")["Cases"].sum().sort_values(ascending=False).head(8).index.tolist()
     j_sec["Section_Clean"] = j_sec["Section_Clean"].where(j_sec["Section_Clean"].isin(top_sections_j), "Other")
     j_sec = j_sec.groupby(["Judge_Short", "Section_Clean"], as_index=False)["Cases"].sum()
@@ -1584,7 +1504,7 @@ def tab_court_infrastructure(df: pd.DataFrame) -> None:
     st.markdown("<div style='height:8px'></div>", unsafe_allow_html=True)
 
     st.markdown('<div class="sec-title">👨‍⚖️ Unique Judges per Section (Top 10)</div>', unsafe_allow_html=True)
-    sec_judges = df.groupby("Section_Clean")["Judge_Short"].nunique().reset_index()
+    sec_judges = by_judge(df).groupby("Section_Clean")["Judge_Short"].nunique().reset_index()
     sec_judges.columns = ["Section", "Judges"]
     sec_judges = sec_judges.sort_values("Judges", ascending=False).head(10)
     fig_secj = horizontal_bar_ranked(sec_judges, "Section", "Judges", height=380, label_len=32, single_color=COLORS["purple"], right_margin=50)
@@ -1675,7 +1595,7 @@ def tab_lawyer_intelligence(df: pd.DataFrame) -> None:
             df.loc[df["Petitioner_Advocate"] != "", ["Petitioner_Advocate", "Judge_Short"]].rename(columns={"Petitioner_Advocate": "Advocate"}),
             df.loc[df["Respondent_Advocate"] != "", ["Respondent_Advocate", "Judge_Short"]].rename(columns={"Respondent_Advocate": "Advocate"}),
         ])
-        adv_judges = adv_long.groupby("Advocate")["Judge_Short"].nunique().reset_index()
+        adv_judges = by_judge(adv_long).groupby("Advocate")["Judge_Short"].nunique().reset_index()
         adv_judges.columns = ["Advocate", "Judges"]
         adv_judges = adv_judges.sort_values("Judges", ascending=False).head(10)
         fig_advj = horizontal_bar_ranked(adv_judges, "Advocate", "Judges", height=340, label_len=28, single_color=COLORS["purple"], right_margin=50)
@@ -1865,7 +1785,7 @@ def tab_case_search(df: pd.DataFrame) -> None:
             st.plotly_chart(fig_rc, use_container_width=True, key="chart_1834_fig_rc")
         with coly:
             st.markdown('<div class="sec-title">👨‍⚖️ Results by Judge</div>', unsafe_allow_html=True)
-            rj = value_counts_df(results["Judge_Short"], "Judge").head(8)
+            rj = value_counts_df(by_judge(results)["Judge_Short"], "Judge").head(8)
             fig_rj = horizontal_bar_ranked(rj, "Judge", "Cases", height=280, label_len=22, single_color=COLORS["teal"], right_margin=40)
             st.plotly_chart(fig_rj, use_container_width=True, key="chart_1839_fig_rj")
         with colz:

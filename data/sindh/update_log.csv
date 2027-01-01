@@ -1,0 +1,660 @@
+Date,City,Hearings,Discharged,Status,Warnings
+2026-07-13,Hyderabad,157,5,ok,0
+2026-07-13,Karachi,263,89,ok,0
+2026-07-13,Larkana,35,52,ok,0
+2026-07-13,Mirpurkhas,57,19,ok,0
+2026-07-13,Sukkur,117,262,ok,0
+2026-07-14,Hyderabad,120,19,ok,0
+2026-07-14,Karachi,184,94,ok,0
+2026-07-14,Larkana,30,68,ok,0
+2026-07-14,Mirpurkhas,62,10,ok,0
+2026-07-14,Sukkur,75,67,ok,0
+2026-07-15,Hyderabad,43,27,ok,0
+2026-07-15,Karachi,227,94,ok,0
+2026-07-15,Larkana,44,81,ok,0
+2026-07-15,Mirpurkhas,26,49,ok,0
+2026-07-15,Sukkur,23,86,ok,0
+2026-07-16,Hyderabad,100,0,ok,0
+2026-07-16,Karachi,202,76,ok,0
+2026-07-16,Larkana,60,152,ok,0
+2026-07-16,Mirpurkhas,59,13,ok,0
+2026-07-16,Sukkur,51,131,ok,0
+2026-07-17,Hyderabad,69,0,ok,0
+2026-07-17,Karachi,132,113,ok,0
+2026-07-17,Larkana,15,18,ok,0
+2026-07-17,Mirpurkhas,13,1,ok,0
+2026-07-17,Sukkur,29,47,ok,0
+2026-07-18,Karachi,26,0,ok,0
+2026-07-20,Hyderabad,120,77,ok,0
+2026-07-20,Karachi,209,181,ok,0
+2026-07-20,Larkana,25,34,ok,0
+2026-07-20,Mirpurkhas,48,11,ok,0
+2026-07-20,Sukkur,111,346,ok,0
+2026-07-21,Hyderabad,68,126,ok,0
+2026-07-21,Karachi,257,99,ok,0
+2026-07-21,Larkana,17,19,ok,0
+2026-07-21,Mirpurkhas,38,13,ok,0
+2026-07-21,Sukkur,66,54,ok,0
+2026-07-22,Hyderabad,0,65,ok,0
+2026-07-22,Karachi,253,85,ok,0
+2026-07-22,Larkana,50,65,ok,0
+2026-07-22,Mirpurkhas,54,29,ok,0
+2026-07-22,Sukkur,36,84,ok,0
+2026-07-23,Hyderabad,107,28,ok,0
+2026-07-23,Karachi,183,93,ok,0
+2026-07-23,Larkana,38,87,ok,0
+2026-07-23,Mirpurkhas,28,13,ok,0
+2026-07-23,Sukkur,44,80,ok,0
+2026-07-24,Hyderabad,45,0,ok,0
+2026-07-24,Karachi,110,86,ok,0
+2026-07-24,Larkana,13,42,ok,0
+2026-07-24,Mirpurkhas,23,2,ok,0
+2026-07-24,Sukkur,55,1,ok,0
+2026-07-27,Hyderabad,55,86,ok,0
+2026-07-27,Karachi,218,94,ok,0
+2026-07-27,Larkana,37,33,ok,0
+2026-07-27,Mirpurkhas,40,13,ok,0
+2026-07-27,Sukkur,106,246,ok,0
+2026-07-28,Hyderabad,47,47,ok,2
+2026-07-28,Karachi,154,96,ok,0
+2026-07-28,Larkana,28,37,ok,0
+2026-07-28,Mirpurkhas,34,0,ok,0
+2026-07-28,Sukkur,52,86,ok,0
+2026-07-29,Mirpurkhas,0,42,ok,0
+2026-07-30,Hyderabad,100,0,ok,0
+2026-07-30,Karachi,188,98,ok,0
+2026-07-30,Larkana,26,3,ok,0
+2026-07-30,Mirpurkhas,35,2,ok,0
+2026-07-30,Sukkur,39,161,ok,0
+2026-07-31,Hyderabad,58,0,ok,0
+2026-07-31,Karachi,124,48,ok,0
+2026-07-31,Larkana,11,0,ok,0
+2026-07-31,Mirpurkhas,33,0,ok,0
+2026-07-31,Sukkur,29,27,ok,0
+2026-08-03,Hyderabad,170,4,ok,0
+2026-08-03,Karachi,495,133,ok,0
+2026-08-03,Larkana,82,63,ok,0
+2026-08-03,Mirpurkhas,64,38,ok,0
+2026-08-03,Sukkur,227,362,ok,0
+2026-08-04,Hyderabad,164,223,ok,0
+2026-08-04,Karachi,600,146,ok,0
+2026-08-04,Larkana,39,90,ok,0
+2026-08-04,Mirpurkhas,44,98,ok,0
+2026-08-04,Sukkur,144,124,ok,0
+2026-08-05,Hyderabad,111,11,ok,0
+2026-08-05,Karachi,634,282,ok,0
+2026-08-05,Larkana,35,153,ok,0
+2026-08-05,Mirpurkhas,97,115,ok,0
+2026-08-05,Sukkur,129,119,ok,0
+2026-08-06,Hyderabad,163,250,ok,0
+2026-08-06,Karachi,794,251,ok,0
+2026-08-06,Larkana,49,148,ok,0
+2026-08-06,Mirpurkhas,61,72,ok,0
+2026-08-06,Sukkur,137,173,ok,0
+2026-08-07,Hyderabad,102,55,ok,0
+2026-08-07,Karachi,358,199,ok,0
+2026-08-07,Larkana,46,48,ok,0
+2026-08-07,Mirpurkhas,32,33,ok,0
+2026-08-07,Sukkur,58,42,ok,0
+2026-08-08,Karachi,2,0,ok,0
+2026-08-10,Hyderabad,390,89,ok,0
+2026-08-10,Karachi,750,248,ok,0
+2026-08-10,Larkana,137,114,ok,0
+2026-08-10,Mirpurkhas,121,75,ok,0
+2026-08-10,Sukkur,301,377,ok,0
+2026-08-11,Hyderabad,175,271,ok,0
+2026-08-11,Karachi,626,271,ok,0
+2026-08-11,Larkana,88,167,ok,0
+2026-08-11,Mirpurkhas,107,80,ok,0
+2026-08-11,Sukkur,197,139,ok,0
+2026-08-12,Hyderabad,140,65,ok,0
+2026-08-12,Karachi,800,352,ok,0
+2026-08-12,Larkana,60,205,ok,0
+2026-08-12,Mirpurkhas,141,159,ok,0
+2026-08-12,Sukkur,176,116,ok,0
+2026-08-13,Hyderabad,173,437,ok,0
+2026-08-13,Karachi,721,340,ok,0
+2026-08-13,Larkana,20,173,ok,0
+2026-08-13,Mirpurkhas,69,89,ok,0
+2026-08-13,Sukkur,129,273,ok,0
+2026-08-17,Hyderabad,295,53,ok,0
+2026-08-17,Karachi,719,302,ok,0
+2026-08-17,Larkana,138,54,ok,0
+2026-08-17,Mirpurkhas,126,39,ok,0
+2026-08-17,Sukkur,377,294,ok,1
+2026-08-18,Hyderabad,180,196,ok,0
+2026-08-18,Karachi,700,310,ok,0
+2026-08-18,Larkana,62,101,ok,0
+2026-08-18,Mirpurkhas,113,35,ok,0
+2026-08-18,Sukkur,264,97,ok,0
+2026-08-19,Hyderabad,89,10,ok,0
+2026-08-19,Karachi,631,383,ok,0
+2026-08-19,Larkana,62,226,ok,0
+2026-08-19,Mirpurkhas,115,154,ok,0
+2026-08-19,Sukkur,219,107,ok,0
+2026-08-20,Hyderabad,246,197,ok,0
+2026-08-20,Karachi,733,323,ok,0
+2026-08-20,Larkana,18,103,ok,0
+2026-08-20,Mirpurkhas,94,12,ok,0
+2026-08-20,Sukkur,267,165,ok,0
+2026-08-21,Hyderabad,91,49,ok,0
+2026-08-21,Karachi,386,177,ok,0
+2026-08-21,Larkana,31,115,ok,0
+2026-08-21,Mirpurkhas,79,25,ok,0
+2026-08-21,Sukkur,69,99,ok,0
+2026-08-22,Karachi,4,0,ok,0
+2026-08-24,Hyderabad,256,68,ok,0
+2026-08-24,Karachi,826,296,ok,0
+2026-08-24,Larkana,74,260,ok,0
+2026-08-24,Mirpurkhas,98,14,ok,0
+2026-08-24,Sukkur,422,272,ok,0
+2026-08-25,Hyderabad,132,201,ok,0
+2026-08-25,Karachi,582,259,ok,0
+2026-08-25,Larkana,39,88,ok,0
+2026-08-25,Mirpurkhas,101,18,ok,0
+2026-08-25,Sukkur,232,96,ok,0
+2026-08-26,Hyderabad,0,0,blank PDF,0
+2026-08-26,Karachi,0,1,ok,0
+2026-08-26,Larkana,0,0,blank PDF,0
+2026-08-26,Mirpurkhas,0,201,ok,0
+2026-08-26,Sukkur,0,0,blank PDF,0
+2026-08-27,Hyderabad,158,238,ok,0
+2026-08-27,Karachi,842,382,ok,0
+2026-08-27,Larkana,43,74,ok,0
+2026-08-27,Mirpurkhas,83,9,ok,0
+2026-08-27,Sukkur,174,284,ok,0
+2026-08-28,Hyderabad,102,34,ok,0
+2026-08-28,Karachi,412,177,ok,0
+2026-08-28,Larkana,52,123,ok,0
+2026-08-28,Mirpurkhas,71,2,ok,0
+2026-08-28,Sukkur,60,71,ok,0
+2026-08-29,Hyderabad,0,0,blank PDF,0
+2026-08-29,Karachi,0,0,blank PDF,0
+2026-08-29,Larkana,0,0,blank PDF,0
+2026-08-29,Mirpurkhas,0,0,blank PDF,0
+2026-08-29,Sukkur,0,0,blank PDF,0
+2026-08-30,Hyderabad,0,0,blank PDF,0
+2026-08-30,Karachi,0,0,blank PDF,0
+2026-08-30,Larkana,0,0,blank PDF,0
+2026-08-30,Mirpurkhas,0,0,blank PDF,0
+2026-08-30,Sukkur,0,0,blank PDF,0
+2026-08-31,Hyderabad,0,0,blank PDF,0
+2026-08-31,Karachi,0,0,blank PDF,0
+2026-08-31,Larkana,0,0,blank PDF,0
+2026-08-31,Mirpurkhas,0,0,blank PDF,0
+2026-08-31,Sukkur,0,0,blank PDF,0
+2026-09-01,Hyderabad,122,227,ok,0
+2026-09-01,Karachi,764,216,ok,0
+2026-09-01,Larkana,65,120,ok,0
+2026-09-01,Mirpurkhas,138,4,ok,0
+2026-09-01,Sukkur,203,135,ok,0
+2026-09-02,Hyderabad,72,79,ok,0
+2026-09-02,Karachi,620,251,ok,0
+2026-09-02,Larkana,92,125,ok,0
+2026-09-02,Mirpurkhas,138,97,ok,0
+2026-09-02,Sukkur,192,66,ok,0
+2026-09-03,Hyderabad,98,295,ok,0
+2026-09-03,Karachi,642,258,ok,0
+2026-09-03,Larkana,13,142,ok,0
+2026-09-03,Mirpurkhas,114,27,ok,0
+2026-09-03,Sukkur,235,91,ok,0
+2026-09-04,Hyderabad,58,57,ok,0
+2026-09-04,Karachi,452,169,ok,0
+2026-09-04,Larkana,67,67,ok,0
+2026-09-04,Mirpurkhas,70,1,ok,0
+2026-09-04,Sukkur,91,31,ok,0
+2026-09-07,Hyderabad,229,76,ok,0
+2026-09-07,Karachi,713,297,ok,0
+2026-09-07,Larkana,84,132,ok,0
+2026-09-07,Mirpurkhas,118,2,ok,0
+2026-09-07,Sukkur,389,107,ok,0
+2026-09-08,Hyderabad,140,216,ok,0
+2026-09-08,Karachi,711,251,ok,0
+2026-09-08,Larkana,99,121,ok,0
+2026-09-08,Mirpurkhas,129,0,ok,0
+2026-09-08,Sukkur,275,90,ok,0
+2026-09-09,Hyderabad,101,0,ok,0
+2026-09-09,Karachi,744,238,ok,0
+2026-09-09,Larkana,63,138,ok,0
+2026-09-09,Mirpurkhas,136,68,ok,0
+2026-09-09,Sukkur,272,77,ok,0
+2026-09-10,Hyderabad,146,204,ok,0
+2026-09-10,Karachi,881,350,ok,0
+2026-09-10,Larkana,11,107,ok,0
+2026-09-10,Mirpurkhas,118,13,ok,0
+2026-09-10,Sukkur,229,165,ok,0
+2026-09-11,Hyderabad,108,25,ok,0
+2026-09-11,Karachi,525,209,ok,0
+2026-09-11,Larkana,32,47,ok,0
+2026-09-11,Mirpurkhas,22,66,ok,0
+2026-09-11,Sukkur,55,74,ok,0
+2026-09-12,Karachi,2,0,ok,0
+2026-09-14,Hyderabad,358,75,ok,0
+2026-09-14,Karachi,800,241,ok,0
+2026-09-14,Larkana,109,172,ok,0
+2026-09-14,Mirpurkhas,118,20,ok,0
+2026-09-14,Sukkur,388,241,ok,0
+2026-09-15,Hyderabad,160,160,ok,0
+2026-09-15,Karachi,876,297,ok,0
+2026-09-15,Larkana,61,101,ok,0
+2026-09-15,Mirpurkhas,128,34,ok,0
+2026-09-15,Sukkur,242,106,ok,0
+2026-09-16,Hyderabad,151,24,ok,0
+2026-09-16,Karachi,690,300,ok,0
+2026-09-16,Larkana,69,77,ok,0
+2026-09-16,Mirpurkhas,148,82,ok,0
+2026-09-16,Sukkur,192,74,ok,0
+2026-09-17,Hyderabad,233,211,ok,0
+2026-09-17,Karachi,762,338,ok,0
+2026-09-17,Larkana,11,102,ok,0
+2026-09-17,Mirpurkhas,156,34,ok,0
+2026-09-17,Sukkur,195,98,ok,0
+2026-09-18,Hyderabad,0,0,blank PDF,0
+2026-09-18,Karachi,0,0,blank PDF,0
+2026-09-18,Larkana,0,0,blank PDF,0
+2026-09-18,Mirpurkhas,0,0,blank PDF,0
+2026-09-18,Sukkur,0,0,blank PDF,0
+2026-09-21,Hyderabad,301,68,ok,0
+2026-09-21,Karachi,1375,275,ok,0
+2026-09-21,Larkana,90,114,ok,0
+2026-09-21,Mirpurkhas,131,23,ok,0
+2026-09-21,Sukkur,304,149,ok,0
+2026-09-22,Hyderabad,173,173,ok,0
+2026-09-22,Karachi,833,306,ok,0
+2026-09-22,Larkana,98,75,ok,0
+2026-09-22,Mirpurkhas,129,30,ok,0
+2026-09-22,Sukkur,312,91,ok,0
+2026-09-23,Hyderabad,160,2,ok,0
+2026-09-23,Karachi,781,299,ok,0
+2026-09-23,Larkana,70,80,ok,0
+2026-09-23,Mirpurkhas,172,102,ok,0
+2026-09-23,Sukkur,211,141,ok,0
+2026-09-24,Hyderabad,183,174,ok,0
+2026-09-24,Karachi,678,404,ok,0
+2026-09-24,Larkana,13,158,ok,0
+2026-09-24,Mirpurkhas,153,22,ok,0
+2026-09-24,Sukkur,254,186,ok,0
+2026-09-25,Hyderabad,125,23,ok,0
+2026-09-25,Karachi,455,250,ok,0
+2026-09-25,Larkana,20,66,ok,0
+2026-09-25,Mirpurkhas,71,7,ok,0
+2026-09-25,Sukkur,39,31,ok,0
+2026-09-28,Hyderabad,255,82,ok,0
+2026-09-28,Karachi,762,332,ok,0
+2026-09-28,Larkana,102,84,ok,0
+2026-09-28,Mirpurkhas,126,19,ok,0
+2026-09-28,Sukkur,294,121,ok,0
+2026-09-29,Hyderabad,138,174,ok,0
+2026-09-29,Karachi,769,355,ok,0
+2026-09-29,Larkana,39,81,ok,0
+2026-09-29,Mirpurkhas,148,13,ok,0
+2026-09-29,Sukkur,261,133,ok,0
+2026-09-30,Hyderabad,93,1,ok,0
+2026-09-30,Karachi,1284,365,ok,0
+2026-09-30,Larkana,60,112,ok,0
+2026-09-30,Mirpurkhas,133,48,ok,0
+2026-09-30,Sukkur,219,116,ok,0
+2026-10-01,Hyderabad,111,167,ok,0
+2026-10-01,Karachi,625,230,ok,0
+2026-10-01,Larkana,16,147,ok,0
+2026-10-01,Mirpurkhas,176,30,ok,0
+2026-10-01,Sukkur,244,143,ok,0
+2026-10-02,Hyderabad,123,19,ok,0
+2026-10-02,Karachi,483,178,ok,0
+2026-10-02,Larkana,25,52,ok,0
+2026-10-02,Mirpurkhas,76,0,ok,0
+2026-10-02,Sukkur,76,90,ok,0
+2026-10-05,Hyderabad,277,94,ok,0
+2026-10-05,Karachi,769,309,ok,0
+2026-10-05,Larkana,107,145,ok,0
+2026-10-05,Mirpurkhas,120,8,ok,0
+2026-10-05,Sukkur,286,108,ok,0
+2026-10-06,Hyderabad,102,191,ok,0
+2026-10-06,Karachi,766,279,ok,0
+2026-10-06,Larkana,56,172,ok,0
+2026-10-06,Mirpurkhas,100,25,ok,0
+2026-10-06,Sukkur,284,122,ok,0
+2026-10-07,Hyderabad,91,51,ok,0
+2026-10-07,Karachi,749,316,ok,0
+2026-10-07,Larkana,60,125,ok,0
+2026-10-07,Mirpurkhas,161,91,ok,0
+2026-10-07,Sukkur,227,127,ok,0
+2026-10-08,Hyderabad,192,213,ok,2
+2026-10-08,Karachi,748,288,ok,0
+2026-10-08,Larkana,4,37,ok,0
+2026-10-08,Mirpurkhas,135,40,ok,0
+2026-10-08,Sukkur,252,169,ok,0
+2026-10-09,Hyderabad,121,53,ok,0
+2026-10-09,Karachi,492,163,ok,0
+2026-10-09,Larkana,28,88,ok,0
+2026-10-09,Mirpurkhas,51,7,ok,0
+2026-10-09,Sukkur,35,42,ok,0
+2026-10-12,Hyderabad,297,51,ok,0
+2026-10-12,Karachi,682,395,ok,0
+2026-10-12,Larkana,11,101,ok,0
+2026-10-12,Mirpurkhas,135,8,ok,0
+2026-10-12,Sukkur,200,215,ok,0
+2026-10-13,Hyderabad,194,434,ok,0
+2026-10-13,Karachi,726,384,ok,0
+2026-10-13,Larkana,59,107,ok,0
+2026-10-13,Mirpurkhas,93,8,ok,0
+2026-10-13,Sukkur,215,151,ok,0
+2026-10-14,Hyderabad,149,4,ok,0
+2026-10-14,Karachi,592,315,ok,0
+2026-10-14,Larkana,63,69,ok,0
+2026-10-14,Mirpurkhas,169,110,ok,0
+2026-10-14,Sukkur,146,133,ok,0
+2026-10-15,Hyderabad,186,393,ok,0
+2026-10-15,Karachi,733,409,ok,0
+2026-10-15,Larkana,75,31,ok,0
+2026-10-15,Mirpurkhas,117,15,ok,0
+2026-10-15,Sukkur,186,151,ok,0
+2026-10-16,Hyderabad,94,60,ok,0
+2026-10-16,Karachi,395,271,ok,0
+2026-10-16,Larkana,6,45,ok,0
+2026-10-16,Mirpurkhas,38,14,ok,0
+2026-10-16,Sukkur,49,32,ok,0
+2026-10-17,Karachi,7,0,ok,0
+2026-10-19,Hyderabad,278,34,ok,0
+2026-10-19,Karachi,620,301,ok,0
+2026-10-19,Larkana,45,171,ok,0
+2026-10-19,Mirpurkhas,136,46,ok,0
+2026-10-19,Sukkur,282,190,ok,0
+2026-10-20,Hyderabad,224,68,ok,0
+2026-10-20,Karachi,788,339,ok,0
+2026-10-20,Larkana,62,117,ok,0
+2026-10-20,Mirpurkhas,133,76,ok,0
+2026-10-20,Sukkur,199,68,ok,0
+2026-10-21,Hyderabad,146,37,ok,0
+2026-10-21,Karachi,705,367,ok,0
+2026-10-21,Larkana,40,64,ok,0
+2026-10-21,Mirpurkhas,92,103,ok,0
+2026-10-21,Sukkur,148,115,ok,0
+2026-10-22,Hyderabad,171,25,ok,0
+2026-10-22,Karachi,1115,333,ok,0
+2026-10-22,Larkana,83,29,ok,0
+2026-10-22,Mirpurkhas,206,123,ok,0
+2026-10-22,Sukkur,176,193,ok,0
+2026-10-23,Hyderabad,183,60,ok,0
+2026-10-23,Karachi,401,213,ok,0
+2026-10-23,Larkana,10,95,ok,0
+2026-10-23,Mirpurkhas,64,23,ok,0
+2026-10-23,Sukkur,42,62,ok,0
+2026-10-26,Hyderabad,242,143,ok,0
+2026-10-26,Karachi,698,433,ok,0
+2026-10-26,Larkana,40,88,ok,0
+2026-10-26,Mirpurkhas,123,23,ok,0
+2026-10-26,Sukkur,258,218,ok,0
+2026-10-27,Hyderabad,244,215,ok,0
+2026-10-27,Karachi,705,336,ok,0
+2026-10-27,Larkana,73,82,ok,0
+2026-10-27,Mirpurkhas,94,15,ok,0
+2026-10-27,Sukkur,233,166,ok,0
+2026-10-28,Hyderabad,274,134,ok,0
+2026-10-28,Karachi,642,265,ok,0
+2026-10-28,Larkana,68,69,ok,0
+2026-10-28,Mirpurkhas,103,84,ok,0
+2026-10-28,Sukkur,164,141,ok,0
+2026-10-29,Hyderabad,259,305,ok,0
+2026-10-29,Karachi,677,249,ok,0
+2026-10-29,Larkana,80,44,ok,0
+2026-10-29,Mirpurkhas,168,9,ok,0
+2026-10-29,Sukkur,121,179,ok,0
+2026-10-30,Hyderabad,230,90,ok,0
+2026-10-30,Karachi,424,234,ok,0
+2026-10-30,Larkana,7,97,ok,0
+2026-10-30,Mirpurkhas,34,9,ok,0
+2026-10-30,Sukkur,57,42,ok,0
+2026-10-31,Karachi,115,0,ok,0
+2026-11-02,Hyderabad,234,107,ok,0
+2026-11-02,Karachi,578,271,ok,0
+2026-11-02,Larkana,47,156,ok,0
+2026-11-02,Mirpurkhas,130,12,ok,0
+2026-11-02,Sukkur,257,182,ok,0
+2026-11-03,Hyderabad,260,30,ok,0
+2026-11-03,Karachi,856,346,ok,0
+2026-11-03,Larkana,77,36,ok,0
+2026-11-03,Mirpurkhas,117,14,ok,0
+2026-11-03,Sukkur,198,120,ok,0
+2026-11-04,Hyderabad,243,138,ok,0
+2026-11-04,Karachi,625,329,ok,0
+2026-11-04,Larkana,63,34,ok,0
+2026-11-04,Mirpurkhas,117,161,ok,0
+2026-11-04,Sukkur,173,165,ok,0
+2026-11-05,Hyderabad,195,25,ok,0
+2026-11-05,Karachi,652,364,ok,0
+2026-11-05,Larkana,51,139,ok,0
+2026-11-05,Mirpurkhas,137,12,ok,0
+2026-11-05,Sukkur,206,247,ok,0
+2026-11-06,Hyderabad,207,43,ok,0
+2026-11-06,Karachi,370,207,ok,0
+2026-11-06,Larkana,4,82,ok,0
+2026-11-06,Mirpurkhas,51,3,ok,0
+2026-11-06,Sukkur,69,34,ok,0
+2026-11-07,Karachi,3,0,ok,0
+2026-11-08,Hyderabad,0,0,blank PDF,0
+2026-11-08,Karachi,0,0,blank PDF,0
+2026-11-08,Larkana,0,0,blank PDF,0
+2026-11-08,Mirpurkhas,0,0,blank PDF,0
+2026-11-08,Sukkur,0,0,blank PDF,0
+2026-11-09,Hyderabad,0,0,blank PDF,0
+2026-11-09,Karachi,0,0,blank PDF,0
+2026-11-09,Larkana,0,0,blank PDF,0
+2026-11-09,Mirpurkhas,0,29,ok,0
+2026-11-09,Sukkur,0,0,blank PDF,0
+2026-11-10,Hyderabad,0,0,blank PDF,0
+2026-11-10,Karachi,0,0,blank PDF,0
+2026-11-10,Larkana,0,0,blank PDF,0
+2026-11-10,Mirpurkhas,0,0,blank PDF,0
+2026-11-10,Sukkur,0,0,blank PDF,0
+2026-11-11,Hyderabad,364,47,ok,0
+2026-11-11,Karachi,610,371,ok,0
+2026-11-11,Larkana,80,46,ok,0
+2026-11-11,Mirpurkhas,74,84,ok,0
+2026-11-11,Sukkur,155,111,ok,0
+2026-11-12,Hyderabad,200,4,ok,0
+2026-11-12,Karachi,666,339,ok,0
+2026-11-12,Larkana,104,168,ok,0
+2026-11-12,Mirpurkhas,113,65,ok,0
+2026-11-12,Sukkur,176,217,ok,0
+2026-11-13,Hyderabad,278,35,ok,0
+2026-11-13,Karachi,393,205,ok,0
+2026-11-13,Larkana,6,66,ok,0
+2026-11-13,Mirpurkhas,21,35,ok,0
+2026-11-13,Sukkur,55,62,ok,0
+2026-11-14,Karachi,2,0,ok,0
+2026-11-16,Hyderabad,355,112,ok,0
+2026-11-16,Karachi,1179,375,ok,0
+2026-11-16,Larkana,22,78,ok,0
+2026-11-16,Mirpurkhas,164,47,ok,0
+2026-11-16,Sukkur,290,234,ok,0
+2026-11-17,Hyderabad,219,4,ok,0
+2026-11-17,Karachi,654,345,ok,0
+2026-11-17,Larkana,58,57,ok,0
+2026-11-17,Mirpurkhas,65,124,ok,0
+2026-11-17,Sukkur,200,136,ok,0
+2026-11-18,Hyderabad,259,161,ok,0
+2026-11-18,Karachi,679,360,ok,0
+2026-11-18,Larkana,55,70,ok,0
+2026-11-18,Mirpurkhas,183,89,ok,0
+2026-11-18,Sukkur,192,179,ok,0
+2026-11-19,Hyderabad,185,84,ok,0
+2026-11-19,Karachi,678,315,ok,0
+2026-11-19,Larkana,45,103,ok,0
+2026-11-19,Mirpurkhas,200,33,ok,0
+2026-11-19,Sukkur,170,168,ok,0
+2026-11-20,Hyderabad,219,47,ok,0
+2026-11-20,Karachi,350,242,ok,0
+2026-11-20,Larkana,5,85,ok,0
+2026-11-20,Mirpurkhas,76,10,ok,0
+2026-11-20,Sukkur,60,39,ok,0
+2026-11-21,Karachi,5,0,ok,0
+2026-11-23,Hyderabad,256,21,ok,0
+2026-11-23,Karachi,624,320,ok,0
+2026-11-23,Larkana,46,45,ok,0
+2026-11-23,Mirpurkhas,177,24,ok,0
+2026-11-23,Sukkur,238,188,ok,0
+2026-11-24,Hyderabad,200,2,ok,0
+2026-11-24,Karachi,690,328,ok,0
+2026-11-24,Larkana,76,51,ok,0
+2026-11-24,Mirpurkhas,160,75,ok,0
+2026-11-24,Sukkur,247,149,ok,0
+2026-11-25,Hyderabad,231,173,ok,0
+2026-11-25,Karachi,673,336,ok,0
+2026-11-25,Larkana,71,61,ok,0
+2026-11-25,Mirpurkhas,141,149,ok,0
+2026-11-25,Sukkur,162,98,ok,0
+2026-11-26,Hyderabad,196,5,ok,0
+2026-11-26,Karachi,735,350,ok,0
+2026-11-26,Larkana,77,94,ok,0
+2026-11-26,Mirpurkhas,166,79,ok,0
+2026-11-26,Sukkur,124,221,ok,0
+2026-11-27,Hyderabad,237,2,ok,0
+2026-11-27,Karachi,359,236,ok,0
+2026-11-27,Larkana,16,87,ok,0
+2026-11-27,Mirpurkhas,62,42,ok,0
+2026-11-27,Sukkur,61,45,ok,0
+2026-11-28,Karachi,63,0,ok,0
+2026-11-30,Hyderabad,319,3,ok,0
+2026-11-30,Karachi,655,351,ok,0
+2026-11-30,Larkana,39,101,ok,0
+2026-11-30,Mirpurkhas,165,61,ok,0
+2026-11-30,Sukkur,264,147,ok,0
+2026-12-01,Hyderabad,212,3,ok,0
+2026-12-01,Karachi,593,319,ok,0
+2026-12-01,Larkana,51,56,ok,0
+2026-12-01,Mirpurkhas,196,69,ok,0
+2026-12-01,Sukkur,153,107,ok,0
+2026-12-02,Hyderabad,267,1,ok,0
+2026-12-02,Karachi,720,374,ok,0
+2026-12-02,Larkana,53,48,ok,0
+2026-12-02,Mirpurkhas,181,88,ok,0
+2026-12-02,Sukkur,143,123,ok,0
+2026-12-03,Hyderabad,211,2,ok,0
+2026-12-03,Karachi,625,289,ok,0
+2026-12-03,Larkana,64,79,ok,0
+2026-12-03,Mirpurkhas,171,43,ok,0
+2026-12-03,Sukkur,137,201,ok,0
+2026-12-04,Hyderabad,249,8,ok,0
+2026-12-04,Karachi,305,234,ok,0
+2026-12-04,Larkana,5,108,ok,0
+2026-12-04,Mirpurkhas,55,12,ok,0
+2026-12-04,Sukkur,52,68,ok,0
+2026-12-05,Karachi,3,0,ok,0
+2026-12-07,Hyderabad,213,74,ok,0
+2026-12-07,Karachi,669,364,ok,0
+2026-12-07,Larkana,50,78,ok,0
+2026-12-07,Mirpurkhas,166,24,ok,0
+2026-12-07,Sukkur,264,129,ok,0
+2026-12-08,Hyderabad,241,8,ok,0
+2026-12-08,Karachi,748,254,ok,0
+2026-12-08,Larkana,17,96,ok,0
+2026-12-08,Mirpurkhas,167,45,ok,0
+2026-12-08,Sukkur,216,114,ok,0
+2026-12-09,Hyderabad,248,81,ok,0
+2026-12-09,Karachi,667,347,ok,0
+2026-12-09,Larkana,33,112,ok,0
+2026-12-09,Mirpurkhas,181,38,ok,0
+2026-12-09,Sukkur,190,71,ok,0
+2026-12-10,Hyderabad,244,59,ok,0
+2026-12-10,Karachi,685,446,ok,0
+2026-12-10,Larkana,7,151,ok,0
+2026-12-10,Mirpurkhas,140,31,ok,0
+2026-12-10,Sukkur,150,177,ok,0
+2026-12-11,Hyderabad,244,72,ok,0
+2026-12-11,Karachi,398,246,ok,0
+2026-12-11,Larkana,2,88,ok,0
+2026-12-11,Mirpurkhas,59,25,ok,0
+2026-12-11,Sukkur,60,50,ok,0
+2026-12-12,Karachi,2,0,ok,0
+2026-12-13,Hyderabad,0,0,blank PDF,0
+2026-12-13,Karachi,0,0,blank PDF,0
+2026-12-13,Larkana,0,0,blank PDF,0
+2026-12-13,Mirpurkhas,0,0,blank PDF,0
+2026-12-13,Sukkur,0,0,blank PDF,0
+2026-12-14,Hyderabad,395,127,ok,0
+2026-12-14,Karachi,584,425,ok,0
+2026-12-14,Larkana,9,229,ok,0
+2026-12-14,Mirpurkhas,114,68,ok,0
+2026-12-14,Sukkur,254,254,ok,0
+2026-12-15,Hyderabad,0,0,blank PDF,0
+2026-12-15,Karachi,0,0,blank PDF,0
+2026-12-15,Larkana,0,0,blank PDF,0
+2026-12-15,Mirpurkhas,0,0,blank PDF,0
+2026-12-15,Sukkur,0,0,blank PDF,0
+2026-12-16,Hyderabad,279,167,ok,0
+2026-12-16,Karachi,744,339,ok,0
+2026-12-16,Larkana,63,66,ok,0
+2026-12-16,Mirpurkhas,176,24,ok,0
+2026-12-16,Sukkur,177,156,ok,0
+2026-12-17,Hyderabad,470,2,ok,0
+2026-12-17,Karachi,669,373,ok,0
+2026-12-17,Larkana,69,104,ok,0
+2026-12-17,Mirpurkhas,163,19,ok,0
+2026-12-17,Sukkur,153,283,ok,0
+2026-12-18,Hyderabad,182,57,ok,0
+2026-12-18,Karachi,404,266,ok,0
+2026-12-18,Larkana,27,86,ok,0
+2026-12-18,Mirpurkhas,29,62,ok,0
+2026-12-18,Sukkur,49,42,ok,0
+2026-12-19,Hyderabad,0,0,blank PDF,0
+2026-12-19,Karachi,0,0,blank PDF,0
+2026-12-19,Larkana,0,0,blank PDF,0
+2026-12-19,Mirpurkhas,0,0,blank PDF,0
+2026-12-19,Sukkur,0,0,blank PDF,0
+2026-12-20,Hyderabad,0,0,blank PDF,0
+2026-12-20,Karachi,0,0,blank PDF,0
+2026-12-20,Larkana,0,0,blank PDF,0
+2026-12-20,Mirpurkhas,0,0,blank PDF,0
+2026-12-20,Sukkur,0,0,blank PDF,0
+2026-12-21,Hyderabad,357,74,ok,0
+2026-12-21,Karachi,671,411,ok,0
+2026-12-21,Larkana,45,249,ok,0
+2026-12-21,Mirpurkhas,114,96,ok,0
+2026-12-21,Sukkur,287,200,ok,0
+2026-12-22,Hyderabad,157,8,ok,0
+2026-12-22,Karachi,774,327,ok,0
+2026-12-22,Larkana,35,108,ok,0
+2026-12-22,Mirpurkhas,94,77,ok,0
+2026-12-22,Sukkur,184,154,ok,0
+2026-12-23,Hyderabad,163,104,ok,0
+2026-12-23,Karachi,658,359,ok,0
+2026-12-23,Larkana,42,62,ok,0
+2026-12-23,Mirpurkhas,64,35,ok,0
+2026-12-23,Sukkur,149,108,ok,0
+2026-12-24,Hyderabad,92,17,ok,0
+2026-12-24,Karachi,510,330,ok,0
+2026-12-24,Larkana,39,150,ok,0
+2026-12-24,Mirpurkhas,52,38,ok,0
+2026-12-24,Sukkur,123,145,ok,0
+2026-12-25,Hyderabad,0,0,blank PDF,0
+2026-12-25,Karachi,0,0,blank PDF,0
+2026-12-25,Larkana,0,0,blank PDF,0
+2026-12-25,Mirpurkhas,0,0,blank PDF,0
+2026-12-25,Sukkur,0,0,blank PDF,0
+2026-12-26,Karachi,3,0,ok,0
+2026-12-27,Hyderabad,0,0,blank PDF,0
+2026-12-27,Karachi,0,0,blank PDF,0
+2026-12-27,Larkana,0,0,blank PDF,0
+2026-12-27,Mirpurkhas,0,0,blank PDF,0
+2026-12-27,Sukkur,0,0,blank PDF,0
+2026-12-28,Hyderabad,26,37,ok,0
+2026-12-28,Karachi,184,1,ok,0
+2026-12-28,Larkana,104,139,ok,0
+2026-12-28,Mirpurkhas,72,4,ok,0
+2026-12-28,Sukkur,64,214,ok,0
+2026-12-29,Hyderabad,35,20,ok,0
+2026-12-29,Karachi,123,0,ok,0
+2026-12-29,Larkana,50,0,ok,0
+2026-12-29,Mirpurkhas,16,7,ok,0
+2026-12-29,Sukkur,59,80,ok,0
+2026-12-30,Hyderabad,9,50,ok,0
+2026-12-30,Karachi,137,1,ok,0
+2026-12-30,Larkana,42,2,ok,0
+2026-12-30,Mirpurkhas,38,22,ok,0
+2026-12-30,Sukkur,59,60,ok,0
+2026-12-31,Hyderabad,0,0,blank PDF,0
+2026-12-31,Karachi,0,0,blank PDF,0
+2026-12-31,Larkana,0,0,blank PDF,0
+2026-12-31,Mirpurkhas,0,0,blank PDF,0
+2026-12-31,Sukkur,0,0,blank PDF,0

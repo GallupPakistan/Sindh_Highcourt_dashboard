@@ -1,0 +1,7 @@
+pdfs/
+*.tmp
+*.part
+*.xlsx
+__pycache__/
+
+poppler-26.02.0/
