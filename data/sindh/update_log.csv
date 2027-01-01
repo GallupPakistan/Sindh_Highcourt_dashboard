@@ -653,8 +653,14 @@ Date,City,Hearings,Discharged,Status,Warnings
 2026-12-30,Larkana,42,2,ok,0
 2026-12-30,Mirpurkhas,38,22,ok,0
 2026-12-30,Sukkur,59,60,ok,0
-2026-12-31,Hyderabad,0,0,blank PDF,0
-2026-12-31,Karachi,0,0,blank PDF,0
-2026-12-31,Larkana,0,0,blank PDF,0
-2026-12-31,Mirpurkhas,0,0,blank PDF,0
-2026-12-31,Sukkur,0,0,blank PDF,0
+2026-12-31,Hyderabad,23,23,ok,0
+2026-12-31,Karachi,183,0,ok,0
+2026-12-31,Larkana,47,101,ok,0
+2026-12-31,Mirpurkhas,6,17,ok,0
+2026-12-31,Sukkur,61,126,ok,0
+2027-01-01,Hyderabad,17,59,ok,0
+2027-01-01,Karachi,106,0,ok,0
+2027-01-01,Larkana,29,48,ok,0
+2027-01-01,Mirpurkhas,4,3,ok,0
+2027-01-01,Sukkur,37,41,ok,0
+2027-01-04,Mirpurkhas,23,18,ok,0
